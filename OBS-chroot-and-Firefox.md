@@ -64,9 +64,9 @@ While the chroot environment (as set up by e.g. osc build) is complete, at least
 
 ## Pseudo filesystems
 
-* Lots of software requires access to kernel information, most importantly for introspection through /proc/<getpid()>/.
-* Some programs use special devices directly, and thus expect /dev to contain the appropriate nodes.
-* Some programs require access to pseudoterminal devices in /dev/pts
+* Lots of software requires access to kernel information, most importantly for introspection through `/proc/<getpid()>/`.
+* Some programs use special devices directly, and thus expect `/dev` to contain the appropriate nodes.
+* Some programs require access to pseudoterminal devices in `/dev/pts`
 * Having sysfs mounted may be a reasonable as well
 * Some programs use shared memory. Those relying on the POSIX API (`shm_open/shm_unlink`) will most likely assume tmpfs is mounted on /dev/shm. Not having the mount is not necessarily a problem, however tmpfs has the unique treat that it is mounted writable for all by default. This fact may cause a rather unexpected behaviour - if you don't mount tmpfs on /dev/shm (in the chroot) and neither change the permissions for the directory, programs using POSIX shared memory API will work when running with UID 0 but will behave strangely otherwise. For example newer (at least 60+, but probably some older as well) Firefox will not render anything into its window, since the data is coming via shared memory from a separate process.
 * some programs will expect /run to behave in a similar way (typically various daemons us it as temporary storage)
