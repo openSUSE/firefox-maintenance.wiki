@@ -108,3 +108,233 @@ By prefixing with "hg ", you can issue mercurial commands. One of the most helpf
 [[/images/qtcreator/locator_annotate.png|QtCreator Locator annotate code]]
 
 [[/images/qtcreator/annotation.png|QtCreator code annotation]]
+
+By holding "Ctrl" and clicking with you mouse on the commit-ID, you can then inspect that specific commit in detail.
+
+## Navigating in the files
+
+You can in general do "Ctrl+Left click" on almost everything (variables, functions, types, included headers, ...) to get to its definition. Sometimes you have to click twice or three times to get to where you want, though.
+
+"Ctrl+Left click" can even parse multiple overloads (e.g. for a virtual function on a variable of the base-class type), and lets you choose which definition you want to see:
+
+[[/images/qtcreator/follow_symbol_overloads.png|QtCreator follow symbol overloads]]
+
+You can also navigate back and forth like in a browser, by either your 4. and 5. mouse button, or by "Alt+Left/Right", or by clicking the yellow arrows in the upper left corner of the file.
+
+
+# Configuring your project
+
+## Fixing missing / wrong includes
+
+QtCreator manages files and paths to search for header-files very simple: Text files. They are created upon creation of your project, with your project-name + ".includes" or ".files". If you ever want to edit minor things (add one file, add include-paths), just open these files from within QtCreator, edit them and save. QtCreator will automatically reload.
+
+Missing/wrong includes are shown by underlining them.
+
+[[/images/qtcreator/missing_includes.png|QtCreator missing includes]]
+
+[[/images/qtcreator/missing_includes_fix.png|QtCreator Fix missing includes]]
+
+## Adding defines/flags
+
+QtCreator automatically shadows out code segments that are within an ifdef, where the condition is false. But many of these get defined during compilation, which QtCreator knows nothing about.
+
+So to define some yourself, simply go to the file "<Projectname>.config" and add your define there:
+
+[[/images/qtcreator/define.png|QtCreator Add defines]]
+
+
+# Start debugging
+
+There are multiple ways to debug Firefox with QtCreator.
+
+All of those are found under `Debug → Start debugging → ...`
+
+## Attachting to remote debug server
+
+This is in principle a very cool way to debug remotely, but I couldn't get it to work reliably for Firefox. In principle. you start on your remote machine firefox inside `gdbserver` on a specific port (e.g. `gdbserver :1234 /path/to/firefox --your-options`).
+
+Then you copy the remote binary to your local machine. Then you give all the info to QtCreator, which attaches to the remote gdbserver, reads the local binary and local sources and lets you debug the remotely running Firefox.
+
+For FF I found a VNC-session easier overall (if the connection is good enough).
+
+
+The remaining options assume you are "local" (either you debug directly on your machine or you are in a VNC-session).
+
+
+## Attaching to a running process
+
+The quickest, with no additional config required is to start Firefox in a terminal with `./mach run`, get the process ID and let QtCreator attach to that by going to `Debug → Start debugging → Attach to running application`.
+
+## Starting Firefox as an external application
+
+In the same Menu you can select `Start and debug external application`, to let QtCreator start Firefox for you. I wouldn't recommend this, as I find the next option far easier.
+
+## Debug your project
+
+The recommended version is to let QtCreator know about the firefox-binary and manage everything for you. You only have to set it up once.
+
+For this, click on the left pane on the "Projects" button.
+
+The new window is split in two. The left part lets you choose "Build" and "Run" , the right part lets you define how to do that.
+
+---
+
+You can define multiple toolchains here (Kits), with different compilers, and so on.
+
+Usually, you just use "Desktop" as is.
+
+---
+
+Remove the pre-defined "Build steps" and "Clean steps".
+
+You can define as a custom build-step `./mach build`, and as a custom clean step `./mach clobber`, but I would advice against it. Building takes very long and accidentally triggering a build can be annoying. I just leave them empty, so "Building" is a no-op.
+
+
+Click on "Run" in the left pane and let QtCreator start a "Custom Executable". Check out, how `./mach run` starts firefox and copy those thing into QtCreator.
+
+For me, the firefox-binary is in `../obj/dist/bin/firefox` and the arguments are `--no-remote --profile ../obj/tmp/profile-default` while setting the working dir to your mozilla mercurial repo (or use absolute paths).
+
+[[/images/qtcreator/project_run.png|QtCreator Setting up Project to run]]
+
+Now you can normally start Firefox, or start it in a debug-session by either clicking the green triangle or the green triangle with a bug on it on the left pane.
+
+[[/images/qtcreator/start_debugging.png|QtCreator Start debugging session]]
+
+# Debugging
+
+Once you started debugging, QtCreator automatically switches to the debug-pane, which is identical to the editor, with additional overlays.
+
+But one overlay is missing per default and that the Debugger output and command overlay. To activate that, right click on the top corner of the bottom Debug-pane where it says "Application started".
+
+Then activate "Debugger Log".
+
+[[/images/qtcreator/debugger_log.png|QtCreator Open debugger log]]
+
+In the newly opened upper pane you can read gdb-output and issue gdb-commands
+
+[[/images/qtcreator/debugging_print_cmd.png|QtCreator Issue gdb commands]]
+
+On the right pane, you get the current variables and their values.
+
+On the bottom pane, you get the current stack trace. Signals, such as Segfaults, are caught by QtCreator and you are notified with a breakpoint there:
+
+[[/images/qtcreator/segfault.png|QtCreator showing a segfault]]
+
+To add breakopints youself, simply click left on the line number. A red circle will appear
+
+
+# Debugging gtests
+
+One can also debug gtests in QtCreator. Simply running them is `./mach gtest`, but thats not really helpful.
+
+To be able to debug a specific gtest, go to `Projects → Run`. Then under the headline "Run" you have defined your executable (see above).
+
+Above your executable definition, there are several buttons. One of them says "Clone...". Click it and clone your firefox-definition. Name it to your liking (e.g. "gtest" )
+
+Remove "Command line arguments" and replace them with `-unittest --gtest_death_test_style=threadsafe`
+
+Then, further down under "Run Environment", add one or both of the following env-variables:
+
+Set `MOZ_RUN_GTEST` to True
+
+Set `GTEST_FILTER` to `ImageSurfacePipeIntegration.DeinterlaceDownscaleWritePixels` in order to run that specific testcase only
+
+`GTEST_FILTER` allows you to run only certain tests (wildcards possible)
+
+## Adjust working directory
+
+Some tests load files (like icons) and need to be started from an appropriate directory. You can do this by setting under `Projects → Run → Run` the working directory (the 3rd option when defining your executable).
+
+For the tests that load icons, it was for me: `obj/_tests/gtest/`. I don't know if this applies universally.
+
+You may have to have a look into the test, what its doing / loading, then search for that file in your dir-structure and set the path accordingly.
+
+## Break on failure
+
+Another very useful feature of gtest is to create a breakpoint in failing asserts. To activate this, simply add another env variable to your "Run Environment":
+
+`GTEST_BREAK_ON_FAILURE = True`
+
+This will result in a forced segfault by gtest, that halts your debugger and you can comfortably step up to where the assert went wrong.
+
+
+# gdbinit and pretty printers
+
+Firefox classes are terrible to debug. Their content is usually very hard to get in human readable form. So there are various helpers for that inside the mozilla repo.
+
+For these to work, you need to add to your `~/.gdbinit`:
+
+```
+add-auto-load-safe-path /path/to/your/mozilla-code # A very high parent directory is adivsable (e.g. ~/Documents/mozilla/devel)
+```
+
+In principle, gdb now should automatically load all functions and pretty printers. Mozillas gdbinit defines various functions to inspect nsString and others (most of them start with p, like pu, ps). These are located at the base of the repo in .gdbinit.
+
+
+Unfortunately, for me importing pretty printers did not always work. For pretty printers in SpiderMonkey (everything within the namespace JS) I had to force-activate them in my `~/.gdbinit`:
+
+```
+python                                                                                                                                                                                       
+import sys                                                                                                                                                                                   
+sys.path.insert(0, "/home/msirringhaus/mozilla/devel/mozilla-esr68/js/src/gdb/")
+import mozilla.autoload
+end
+```
+
+Its still not really good, but better (although the pretty printers usually only work if one types "print xyz" into QtCreators Debugger Command.
+
+
+# Other useful tips
+
+## Disable e10s
+
+With newer versions, firefox spawns for each tab (and other things) child-processes. This makes debugging even more difficult, as one needs to debug all children, too. Otherwise breakpoints might not work, as they only get triggered in a child, which is not followed.
+
+One can activate "Debug all children" under `Tools → Options → Debugger → GDB Extended → Debug all child processes`, but for me the result was so slow that I couldn't wait until Firefox even started.
+
+A workaround for this is to deactivate this feature, called Electrolysis (or short e10s). One can deactivate that with an env-variable `MOZ_FORCE_DISABLE_E10S = 1`
+
+This can be done in QtCreator under the `Projects → Run → Run Environment` where one can simply add env-variables.
+
+[[/images/qtcreator/env_variable.png|QtCreator Add Env-variable when running or building]]
+
+## Optimization
+
+I would recommend building with `-Og` which "optimizes for debugging". I had more values optimized out using `-O0` for some reason, so `-Og` seems better (set it as `CFLAGS` and as `ac_add_option --enable-optimize -Og -g` just to be sure)
+
+
+# Working with sessions
+
+Sessions can be used for basically two things: Work on different projects and work on different things within the same project.
+
+## Separate projects
+
+Lets say you have an elaborate debugging session set up for Firefox 60, where you define a project for each NSS, NSPR and Firefox. You open all 3 projects in your session that you may call "FF60".
+
+Note: This is probably never necessary, unless you have to debug a bug in NSS that only manifests in Firefox or something like that. The simpler, more common setup would be to simply have 1 project in your sessions, namely Firefox (and maybe NSS and NSPR sources alongside that, but no separate project for them).
+
+Now, Firefox 68 is released and you need to debug that. Create a new session, create and import the new code-streams of NSS, NSPR and Firefox68 into it.
+
+To do this, go to `Files → Sessions → Manage...` to open the Session Manager. Then click on New, enter a fitting name (e.g. FF68) and hit "Create and open".
+
+[[/images/qtcreator/sessionmanager.png|QtCreator Session Manager]]
+
+Now you have a blank new session. No sources are imported, no files are open. Now you can jump to the beginning of this tutorial and import the new Firefox sources (`File → New File or Project, ....`).
+
+
+Once set up, you can quickly switch between FF60 and FF68 development, keeping your breakpoints and open files, by simply going to `File → Sessions` and either quick switch from there directly or by opening the Session Manager and clicking "Switch to".
+
+## Separate workflows
+
+But you can have multiple sessions for the same code, too.
+
+Imagine you work on a bug #1 in FF, debug it, set some breakpoints and some bookmarks to find your way around, you spent quite some time to find and open the relevant files.
+
+Now the much more important bug #2 comes along and you have to postpone your work on bug #1, but don't want to loose your detective work.
+
+Simply clone your current session and switch to it, by doing the same steps as above, but instead of clicking "New" in the Session Manager, you select the one you want to clone and hit "Clone".
+
+
+Now you work on the same code, but you can open different files, work on a completely different part of the code, fix it and switch back to your bug #1 session, where you can pick up exactly where you left off.
+
+*Note:*  This does *not* clone your repository, so when cloning a session, you take all actual code-changes with you, as you operate on the same files on the filesystem!
