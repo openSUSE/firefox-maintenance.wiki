@@ -274,8 +274,8 @@ In principle, gdb now should automatically load all functions and pretty printer
 Unfortunately, for me importing pretty printers did not always work. For pretty printers in SpiderMonkey (everything within the namespace JS) I had to force-activate them in my `~/.gdbinit`:
 
 ```
-python                                                                                                                                                                                       
-import sys                                                                                                                                                                                   
+python
+import sys
 sys.path.insert(0, "/home/msirringhaus/mozilla/devel/mozilla-esr68/js/src/gdb/")
 import mozilla.autoload
 end
@@ -337,4 +337,4 @@ Simply clone your current session and switch to it, by doing the same steps as a
 
 Now you work on the same code, but you can open different files, work on a completely different part of the code, fix it and switch back to your bug #1 session, where you can pick up exactly where you left off.
 
-*Note:*  This does *not* clone your repository, so when cloning a session, you take all actual code-changes with you, as you operate on the same files on the filesystem!
+**Note:**  This does *not* clone your repository, so when cloning a session, you take all actual code-changes with you, as you operate on the same files on the filesystem!
