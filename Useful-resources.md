@@ -5,10 +5,12 @@ _Some resources that might be helpful when doing work on Firefox_
 Most distros do a lot of similar work as we do. One can look at their spec-files and patches for "inspiration".
 
 They do port so S390x as well, so this might be useful.
-| ------ | ---------------------------------------------------- |
-| Fedora |  https://src.fedoraproject.org/rpms/firefox/branches |
+
+| Distro   |  URL |
+| :----- | :--------------------------------------------------- |
+| Fedora | https://src.fedoraproject.org/rpms/firefox/branches  |
 | centOS | https://git.centos.org/rpms/firefox/branches         |
-| Debian | https://packages.debian.org/stable/web/firefox-esr</br>https://packages.debian.org/testing/web/firefox-esr</br>https://packages.debian.org/unstable/web/firefox-esr |
+| Debian | https://packages.debian.org/stable/web/firefox-esr <br>https://packages.debian.org/testing/web/firefox-esr <br>https://packages.debian.org/unstable/web/firefox-esr |
 
 ## Fedora and centOS
 
