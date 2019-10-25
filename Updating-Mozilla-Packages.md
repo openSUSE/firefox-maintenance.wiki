@@ -15,7 +15,7 @@ Steps to update:
 
 ### Updating the sources 
 
-1. Go to your OBS-repo you want to update
+1. Go to your locally checked out OBS-repo you want to update
 1. Copy  `create-tar.sh` from `firefox-scripts` here
 1. Update `tar_stamps` to the new version (and prev. version) you have
 1. Call `./create-tar.sh tar_stamps` to create all the new tarballs you need right there
@@ -35,10 +35,10 @@ Steps to update:
 ### Build, test, submit
 1. Do `osc build` and/or `osc ci` and wait if the build finishes
 1. Do Quick Testing of Firefox builds for at least 2 architectures
-1. Submit to the development branch (and let other maintainers review, if there are any)
+1. Submit to the development branch (and let other maintainers review, if there are any), with `osc sr --no-cleanup`
 1. If everything checks out, submit to the appropriate update-channels with e.g.: `isc mr --no-cleanup Devel:Desktop:Mozilla:current MozillaFirefox SUSE:SLE-15:Update`
 
-# Almost as easy updates (upstream patches)
+# Almost as easy updates (upstreamed patches)
 
 It regurlarly happens that patches are either submitted by you to upstream or taken from upstream. The next minor release will contain these patches. So `osc build` from the previous section will fail. Do these additional steps:
 
@@ -103,16 +103,18 @@ The idea is to have one clean checkout and a local copy of that clean checkout t
 
 My directory structure is as follows (where `prefix` is whereever on your machine you want to have a *huge* number of files)
 
-`cd prefix/mozilla/upstream/`
-`hg clone https://hg.mozilla.org/releases/mozilla-<VERSION>`
-`cd prefix/mozilla/devel/`
-`hg clone prefix/mozilla/upstream/mozilla-<VERSION> .` (This step usually is way faster and more intelligent with hard links)
+```
+cd prefix/mozilla/upstream/
+hg clone https://hg.mozilla.org/releases/mozilla-<VERSION>
+cd prefix/mozilla/devel/
+hg clone prefix/mozilla/upstream/mozilla-<VERSION> . # (This step usually is way faster and more intelligent with hard links)
+```
 
 The `*/devel/*`-repos can be nuked frequently and recreated, depending on what you are doing.
 
 # Cloning locales by hand
 
-Usually `create-tar.sh` is doing everything you need. In case you need / want to checkout the locales by hand, either read the source code of `create-tar.sh` or follow this condensed summary:
+Usually `create-tar.sh` is doing everything you need. In case you need / want to checkout the locales by hand, either read the source code of `create-tar.sh` (which is most likely more up to date than this wiki) or follow this condensed summary:
 
 `hg clone https://hg.mozilla.org/build/compare-locales`
 
