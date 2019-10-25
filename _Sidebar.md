@@ -1,3 +1,5 @@
+[Home](https://github.com/openSUSE/firefox-maintenance/wiki)
+
 **Understanding source structures**
 
 [Upstream sources and releases](https://github.com/openSUSE/firefox-maintenance/wiki/Upstream-sources-and-releases)
