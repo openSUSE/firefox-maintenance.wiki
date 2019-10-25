@@ -1,5 +1,47 @@
 _Some helpful tips when debugging Firefox_
 
+# Building with mach
+
+## Build dependencies
+
+**Note:** At the time of writing the patch to make `./mach bootstrap` know openSUSE was not yet released but already worked on upstream. So hopefully this will be there soon. 
+
+`./mach bootstrap` will not only install all build-dependencies you need, but also set up some rather nice mercurial-helpers and so on.
+
+If you are unlucky enough to not have `bootstrap`, just have a look at the Firefox spec-file and the `BuildRequires`-portions and install those.
+
+## mozconfig
+
+The file `mozconfig` determines all build-settings and flags. In case you want to just try a normal build, an empty `mozconfig` is fine.
+
+But usually, you want to debug some (open)SUSE specific problem and want to build it as specified in the spec-file.
+
+For this, there is the script `get_mozconfig_from_spec` in https://github.com/openSUSE/firefox-scripts. 
+
+Just hand it the spec-file of the correct version, the (open)SUSE-product you want to build for and optionally the architecture with `--target=$ARCH`.
+
+It will echo the `mozconfig` that would be used by OBS. You can simply pipe the output there:
+
+```
+get_mozconfig_from_spec /path/to/MozillaFirefox.spec 1500 2> /dev/null > mozconfig
+```
+
+To use it you have to: 
+
+1. Delete the first line which is output from rpmbuild
+2. Comment out `ac_add_options --with-l10n-base=...`
+3. Comment out all options containing `%{SOURCE..}`
+4. Depending on your setup, you might want to change `mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/../obj` to something containing the version you are building, e.g. `../obj-esr68` or have the `obj/`-dir directly in the source code and not in the parent directory. Otherwise you might share the build-dir from different Firefox-versions, leading to all kinds of weirdness.
+
+## Local optimizations
+
+`get_mozconfig_from_spec` also makes suggestions of additional compile-options that might be beneficial for local debug builds at the end of the file.
+
+Simply uncomment them to use them.
+
+You also might need to `--enable-debug` and `--enable-optimize="-Og -g"` for debugging.
+
+
 # Debug-output
 
 Firefox has lots of debugging output, but it does not show per default.
