@@ -75,3 +75,6 @@ Source package archive which is not necessarily built but holds old obsolete sou
 This is the Factory/Tumbleweed devel repository. Everything which will eventually end up in Factory/Tumbleweed is staged there.
 
 ## mozilla:addons
+
+Repository to contain Firefox addons.
+Currently it still holds old-style addons which are not supported anymore in recent versions of Firefox.
