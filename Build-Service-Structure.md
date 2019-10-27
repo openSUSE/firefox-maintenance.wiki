@@ -49,3 +49,29 @@ Before the Beta is tagged, it may be a good idea to build Nightly (mozilla-centr
 When the time comes to actually release these next ESR versions, we will want to copy the sources locally from :n to :c and submit as usually. This a rare case when working directly on the :c packages (and not via another proxy branch in one's home project) may be reasonable (that doesn't mean the proxy method is bad).
 
 # Repos in OBS
+
+## mozilla
+
+Main Mozilla openSUSE community repository to usually contain stable versions of many packages based on the Mozilla source platform. Most of the time totally in sync with what ends up in Factory/Tumbleweed and SLE but installable on all supported distributions as backports.
+
+## mozilla:beta
+
+This repo can hold beta versions. Currently mostly inactive.
+
+## mozilla:alpha
+
+Repository which used to hold Aurora and Dev Edition packages. Currently not active.
+
+## mozilla:experimental
+
+Repository to test certain new major changes if required and too risky to hit production.
+
+## mozilla:legacy
+
+Source package archive which is not necessarily built but holds old obsolete source package for archiving reasons if anybody wants to create binaries out of it.
+
+## mozilla:Factory
+
+This is the Factory/Tumbleweed devel repository. Everything which will eventually end up in Factory/Tumbleweed is staged there.
+
+## mozilla:addons
