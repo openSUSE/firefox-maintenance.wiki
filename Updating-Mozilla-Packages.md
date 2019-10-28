@@ -3,9 +3,10 @@ _Workflow of updating to a new Firefox-version_
 # Prerequisites
 
 1. Clone https://github.com/openSUSE/firefox-scripts
-2. Clone https://github.com/mozilla/release-notes
-3. Clone https://github.com/mozilla/foundation-security-advisories
-4. Check out your home-branch of all repos that need to be updated  
+1. Clone https://github.com/mozilla/release-notes
+1. Clone https://github.com/thundernest/thunderbird-notes
+1. Clone https://github.com/mozilla/foundation-security-advisories
+1. Check out your home-branch of all repos that need to be updated
 
 # Easy updates (usually point releases)
 
@@ -28,7 +29,7 @@ Steps to update:
 
 ### Updating release notes
 1. Search for, and if it does not exist, create bug in bugzilla.opensuse.org for this product update
-1. FF/TB only: Update mozillas `release-notes` and `foundation-security-advisories` repos, look up the relevant files and hand them with the bugzilla-ID to `releasenotes.py` to create the first draft of the release notes. 
+1. FF/TB only: Update mozillas `release-notes` or `thunderbird-notes` and `foundation-security-advisories` repos, look up the relevant files and hand them with the bugzilla-ID to `releasenotes.py` to create the first draft of the release notes.
 1. NSS/NSPR only: For NSS and NSPR release notes are web only and have to be copied manually. The bugzilla-ID has to be manually copyied as well.
 1. Update \*.changes accordingly, using `osc vc`
 
