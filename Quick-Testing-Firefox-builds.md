@@ -13,3 +13,4 @@ Because QA has a more comprehensive Firefox test, the check list is simple:
 1. Load YouTube web site and play some videos.
 1. Test webassembly, e.g. with https://sandspiel.club/
 1. Test webGL, e.g. with http://madebyevan.com/webgl-water/
+1. Maybe also test webRTC, e.g. with https://test.webrtc.org/
