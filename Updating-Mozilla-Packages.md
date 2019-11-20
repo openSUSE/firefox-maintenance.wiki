@@ -20,12 +20,12 @@ Steps to update:
 1. Copy  `create-tar.sh` from `firefox-scripts` here
 1. Update `tar_stamps` to the new version (and prev. version) you have
 1. Call `./create-tar.sh tar_stamps` to create all the new tarballs you need right there
+1. If all goes well, `tar_stamps` should now contain `RELEASE_REPO`, `RELEASE_TAG`, `RELEASE_TIMESTAMP`. If not, you have to manually enter these, by going to http://ftp.mozilla.org/pub/firefox/candidates/ and find the build you are using, then open `linux-x86_64/en-US/firefox-<VERSION>.txt`. Then copy the first line (timestamp) as `RELEASE_TIMESTAMP`, the URL up to and excluding `/rev/...` as `RELEASE_REPO` and the specified revision after `../rev/` as `RELEASE_TAG`.
+
 
 ### Updating the spec-file
 1. Update the version in the spec-file
-1. FF/TB only: Go to http://ftp.mozilla.org/pub/firefox/candidates/ and find the build you are using, then open `linux-x86_64/en-US/firefox-68.2.0esr.txt` (hopefully this step will be done by `create-tar.sh` in the near future)
-1. FF/TB only: Copy this buildID as the releasedate in the spec-file
-1. FF only: Adjust `source-stamp.txt` and update the mercurial-revision
+1. If create-tar.sh changed, update the source-URL to the used commit in firefox-scripts
 
 ### Updating release notes
 1. Search for, and if it does not exist, create bug in bugzilla.opensuse.org for this product update
