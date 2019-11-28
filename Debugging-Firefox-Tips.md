@@ -42,7 +42,7 @@ Simply uncomment them to use them.
 You also might need to `--enable-debug` and `--enable-optimize="-Og -g"` for debugging.
 
 
-# Debug-output
+# Logger-output
 
 Firefox has lots of debugging output, but it does not show per default.
 
@@ -72,3 +72,17 @@ mozilla::LazyLogModule gMediaDemuxerLog("MediaDemuxer");
 So, if you want to see the output of "LOG()"-statements, you have to start firefox with `./mach run -MOZ_LOG MediaFormatReader:5`, to see "LOGV()"-output, you need to run `./mach run -MOZ_LOG MediaDemuxer:3`
 
 Or both with `./mach run -MOZ_LOG MediaFormatReader:5,MediaDemuxer:3`
+
+# Graphics debug output
+
+Throughout the code that deals with painting elements, there are defines such as `MOZ_DUMP_PAINTING`.
+These usually are enclosing if-statements that look like `if (gfxEnv::DumpPaintItems()) {...}`.
+
+If you have build in debug-mode, to activate this, you merely have to export the associated environment-variable before starting Firefox.
+
+These variables can be found here: `gfx/thebes/gfxEnv.h`
+
+In the above example it would be `export MOZ_DUMP_PAINT_ITEMS=1` before starting Firefox.
+
+
+**NOTE:** This can be very verbose!
