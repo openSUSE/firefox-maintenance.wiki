@@ -9,3 +9,4 @@ _Workflow of updating dependencies for a new Firefox-version_
 1. Go into the extracted directory
 1. Do `cargo vendor && tar -cJf ../vendor.tar.xz vendor`
 1. Change version in spec-file
+1. Copy and paste content of `CHANGES` to the changes-file
