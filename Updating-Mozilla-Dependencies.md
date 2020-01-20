@@ -1,4 +1,4 @@
-_Workflow of updating to a new Firefox-version_
+_Workflow of updating dependencies for a new Firefox-version_
 
 # rust-cbindgen
 
