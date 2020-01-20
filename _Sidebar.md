@@ -10,6 +10,8 @@
 
 [Updating Mozilla Packages](https://github.com/openSUSE/firefox-maintenance/wiki/Updating-Mozilla-Packages)
 
+[Updating Dependencies](https://github.com/openSUSE/firefox-maintenance/wiki/Updating-Mozilla-Dependencies)
+
 [Quick Testing Firefox builds](https://github.com/openSUSE/firefox-maintenance/wiki/Quick-Testing-Firefox-builds)
 
 **Debugging**
