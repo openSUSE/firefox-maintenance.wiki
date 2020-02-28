@@ -42,6 +42,19 @@ Simply uncomment them to use them.
 You also might need to `--enable-debug` and `--enable-optimize="-Og -g"` for debugging.
 
 
+## Patching Rust crates
+
+In case you modify vendored rust crates, cargo/mach will not let you build, due to checksummed sources.
+
+To make this work, you have to add to the top-level `Cargo.toml`-file (where `mach` and `mozconfig` are) 
+under the section `[patch.crates-io]`:
+
+```
+[patch.crates-io]
+# ...
+YOUR-CRATE = { path = './third_party/rust/YOUR-CRATE' }
+```
+
 # Logger-output
 
 Firefox has lots of debugging output, but it does not show per default.
