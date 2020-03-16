@@ -55,6 +55,15 @@ under the section `[patch.crates-io]`:
 YOUR-CRATE = { path = './third_party/rust/YOUR-CRATE' }
 ```
 
+# Layout debugger
+Firefox comes with a feature for debugging layer-related things. It can be started by handing in `--layoutdebug`, e.g. by calling
+```
+./mach run -- --layoutdebug
+```
+
+This has multiple advantages: It can dump all current content (or chrome) layers, and it uses a minimalistic frontend (less graphics functions called, because of the chrome), which helps debugging.
+
+
 # Logger-output
 
 Firefox has lots of debugging output, but it does not show per default.
