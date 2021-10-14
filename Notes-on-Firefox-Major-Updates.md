@@ -14,7 +14,7 @@ Late September, early October we finally had 91 working on SLE-11. 91.2esr was r
 
 ## Problems Encountered: 
 * Changes were made to IBS during same time-frame where we saw various sporatic problems with our FF builds such as "out-of-memory" errors for x86_64 and lint script errors for i586 which were out of our control.
-* FF91 was buggy and required updates to Rust/Cargo, NSS, and NSPR, making it hard to finish updates on time.
+* FF91 was buggy and required updates to Rust/Cargo, NSS, and NSPR and several other support packages (SLE-11), making it hard to finish updates on time.
 * Forgot to submit rust-cbindgen and the branding packages with FF91.2esr update on SLE-11.
 * Should have updates 78.14esr for SLE-12 and SLE-15.
 * Probably should have updated 78.15esr (eol) for SLE-11 at least.
