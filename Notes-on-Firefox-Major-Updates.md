@@ -10,7 +10,7 @@ Update to 91.01esr completed, tested on all archs and submitted several days aft
 
 Late September, early October we finally had 91 working on SLE-11. 91.2esr was released first week of October, updated with fix for FIPS bug, tested and submitted. Accepted second week of October for all code-streams including SLE-11. We forgot to submit rust-cbindgen and the branding packages for SLE-11 which were submitted mid October.
 
-## Problems: 
+## Problems Encountered: 
 * Changes were made to IBS during same time-frame where we saw various sporatic problems with our FF builds such as "out-of-memory" errors for x86_64 and lint script errors for i586 which were out of our control.
 * FF91 was buggy and required updates to Rust/Cargo, NSS, and NSPR, making it hard to finish updates on time.
 * Forgot to submit rust-cbindgen and the branding packages with FF91.2esr update on SLE-11.
