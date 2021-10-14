@@ -1,3 +1,5 @@
+_The purpose of this document is to record our experiences with major Firefox updates so we can learn from our mistakes and make the major updates go smoother._
+
 # 2021 - Firefox ESR Update from 78 to 91
 
 We started 4 weeks prior to the upstream release of 91 which was released the first week in August. Meanwhile, we updated our current branch to FF78.12esr and submitted.
