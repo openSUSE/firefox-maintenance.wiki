@@ -16,11 +16,11 @@ Late September, early October we finally had 91 working on SLE-11. 91.2esr was r
 * Changes were made to IBS during same time-frame where we saw various sporatic problems with our FF builds such as "out-of-memory" errors for x86_64 and lint script errors for i586 which were out of our control.
 * FF91 was buggy and required updates to Rust/Cargo, NSS, and NSPR and several other support packages (SLE-11), making it hard to finish updates on time.
 * Forgot to submit rust-cbindgen and the branding packages with FF91.2esr update on SLE-11.
-* Should have updates 78.14esr for SLE-12 and SLE-15.
+* Should have updated 78.14esr for SLE-12 and SLE-15.
 * Probably should have updated 78.15esr (eol) for SLE-11 at least.
 
 ## Things TO DO for Next Major Update:
-* Don't forget any support packages for any code-stream.
+* Don't forget any support packages for any code-streams.
 * Maintain "current" versions of Firefox updating and submitting in parallel with "next" release version until "next" release version is stable, submitted, accepted and released to the code-streams.
 * Stop maintaining "current" only when "next" is accepted and released.
 * Copy "next" to "current" only after "next" is accepted and released to all code-streams (given).
