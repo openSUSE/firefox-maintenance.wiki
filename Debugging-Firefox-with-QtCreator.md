@@ -286,13 +286,15 @@ Its still not really good, but better (although the pretty printers usually only
 
 # Other useful tips
 
-## Disable e10s
+## Disable e10s and fission
 
 With newer versions, firefox spawns for each tab (and other things) child-processes. This makes debugging even more difficult, as one needs to debug all children, too. Otherwise breakpoints might not work, as they only get triggered in a child, which is not followed.
 
 One can activate "Debug all children" under `Tools → Options → Debugger → GDB Extended → Debug all child processes`, but for me the result was so slow that I couldn't wait until Firefox even started.
 
-A workaround for this is to deactivate this feature, called Electrolysis (or short e10s). One can deactivate that with an env-variable `MOZ_FORCE_DISABLE_E10S = 1`
+A workaround for this is to deactivate this feature, called Electrolysis (or short e10s). One can deactivate that with an env-variable 
+`MOZ_FORCE_DISABLE_FISSION = 1` and `MOZ_FORCE_DISABLE_E10S = <app version>`
+with `<app version>` being the Firefox version (without `esr`), e.g.: `102.2.0`.
 
 This can be done in QtCreator under the `Projects → Run → Run Environment` where one can simply add env-variables.
 
