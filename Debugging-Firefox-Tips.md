@@ -95,6 +95,14 @@ So, if you want to see the output of "LOG()"-statements, you have to start firef
 
 Or both with `./mach run -MOZ_LOG MediaFormatReader:5,MediaDemuxer:3`
 
+## Rust log output
+
+Rust log output is handled by `RUST_LOG`. Here, one can also filter according to level and service.
+
+`RUST_LOG=debug` will output debug-level output for ALL Rust services, which is usually a lot. It's better to also filter for the specific service one needs: `RUST_LOG=authenticator=debug`.
+
+This can also be added to the run-command: `./mach run --set-env RUST_LOG=authenticator=debug`
+
 # Graphics debug output
 
 Throughout the code that deals with painting elements, there are defines such as `MOZ_DUMP_PAINTING`.
