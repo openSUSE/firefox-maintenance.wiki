@@ -2,7 +2,7 @@ _A short introduction of how Mozilla releases Firefox_
 
 # Release cycles
 
-The main releases come every 6 weeks, being reduced step by step to 4 weeks, with Tuesday being the release date. Sometimes this is shifted (usually one week ahead) when it would collide with public vacation.
+The main releases come currently every 2 weeks with Tuesday being the release date. Sometimes this is shifted (usually one week ahead) when it would collide with public vacation.
 
 When Mozilla decided to change the release cycle (or more precisely to introduce a regular one - more on that below), the outcry from enterprise users made it create additional release channel called ESR (Extended Support Release) which is synchronized with the main one every nine months and receives only security updates between the syncs.
 
@@ -60,9 +60,16 @@ Not sure if this is used anymore. It is older than commits in mozilla-release. S
 
 ### /releases/l10n/mozilla-release
 
-Localizations for mozilla-release. ESR shares these. (For the localizations I'm not aware of any other way to clone all the repositories than to (semi-)manually cloning them one by one from the list at http://hg.mozilla.org/releases/l10n/mozilla-release.)
+Localizations for mozilla-release. ESR shares these.
 
 ## All these repos can be found here:
+
+Mozilla is currently migrating to git and github, thus there are two repos right now:
+
+- Firefox: https://github.com/mozilla-firefox/firefox
+- Localizations: https://github.com/mozilla-l10n/firefox-l10n
+
+these and the not yet migrated repos (NSPR, NSS) can be found here:
 
 http://hg.mozilla.org/
 
