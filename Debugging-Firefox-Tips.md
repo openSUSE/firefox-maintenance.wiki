@@ -4,9 +4,7 @@ _Some helpful tips when debugging Firefox_
 
 ## Build dependencies
 
-**Note:** At the time of writing the patch to make `./mach bootstrap` know openSUSE was not yet released but already worked on upstream. So hopefully this will be there soon. 
-
-`./mach bootstrap` will not only install all build-dependencies you need, but also set up some rather nice mercurial-helpers and so on.
+`./mach bootstrap` will not only install all build-dependencies you need, but also set up some nice helpers, git-config and so on.
 
 If you are unlucky enough to not have `bootstrap`, just have a look at the Firefox spec-file and the `BuildRequires`-portions and install those.
 

@@ -21,3 +21,5 @@ Gits UI is terrible. But it is very customizable, so here are some snippets from
     # So you don't always have to write `git pull --rebase`. Keeps the history clean and straight without any merging and branches. 
     rebase = true
 ```
+
+If you run `./mach bootstrap`, it will also add some things into your config.

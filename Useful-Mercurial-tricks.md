@@ -1,5 +1,7 @@
 _A small collection of aliases and functions to make your life easier when working with Mercurial._
 
+**Sadly, this is now outdated, as Mozilla moved from mercurial to git. Kept only as an archive here.**
+
 # Importing patches
 
 Add these to your `.bashrc:`

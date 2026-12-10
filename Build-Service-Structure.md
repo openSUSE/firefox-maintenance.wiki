@@ -15,7 +15,6 @@ The openSUSE build service command-line tool (osc) is used in several examples i
 Full names tend to be very long, therefore we generally shorten the name tokens to first letters when unambiguous.
 ```
 Devel:Desktop:Mozilla:SLE-11-SP3:next → DDM:SLE-11-SP3:n or DDM:11.3:n → DDM:n  if version is clear from context
-SUSE:SLE-11-SP3:Update → SS:11.3:U → SSU  if version is clear from context
 ```
 
 ## General repo flow
